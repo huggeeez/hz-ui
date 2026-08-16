@@ -1,0 +1,125 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap"); */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@keyframes slidein {
+    from {
+        transform: translateX(-10%);
+    }
+
+    to {
+        opacity: 100;
+        transform: translateX(0%);
+    }
+}
+@keyframes slideout {
+    from {
+        transform: translateX(0%);
+    }
+
+    to {
+        transform: translateX(-15%);
+        opacity: 0;
+    }
+}
+body{
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+    width:100%;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: none;
+    position: relative;
+    z-index: 99;
+}
+
+body::first-letter{
+    text-shadow: 1px 1px 0px rgba(0,0,0,1);    
+}
+
+.text {
+    width: fit-content;
+    min-width: 1%;
+    position: relative;
+    margin-top: 27%;
+    margin-left: 13px;
+    color:#eeeeee;
+    text-align: left;
+    font-size: 15px;
+    white-space: nowrap;
+    border-radius: 4.5px;
+    padding-right: 10px;
+    padding-left: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.container{
+    animation: slidein 0.5s forwards;
+    -webkit-animation: slidein 0.5s forwards;
+}
+
+.slide-out{
+    animation: slideout 0.5s forwards;
+    -webkit-animation: slideout 0.5s forwards;
+}
+
+@keyframes timerFadeIn {
+    from { opacity: 0; transform: translate(-50%, -10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes timerFadeOut {
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to { opacity: 0; transform: translate(-50%, -10px); }
+}
+@keyframes timerPulse {
+    0%, 100% { color: #f44336; }
+    50% { color: #ff8a80; }
+}
+
+#timerContainer {
+    position: fixed;
+    top: 4%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background-color: #0d0f1a;
+    border-radius: 6px;
+    padding: 10px 22px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    z-index: 100;
+}
+
+#timerLabel {
+    color: #a9adba;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+#timerValue {
+    color: #eeeeee;
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#timerValue.timer-warning {
+    animation: timerPulse 1s infinite;
+}
+
+#timerHint {
+    color: #7a7f8e;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.timer-in {
+    animation: timerFadeIn 0.3s forwards;
+}
+
+.timer-out {
+    animation: timerFadeOut 0.3s forwards;
+}
